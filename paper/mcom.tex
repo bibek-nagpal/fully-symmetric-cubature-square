@@ -1,0 +1,439 @@
+\IfFileExists{mcom-l.cls}{\documentclass{mcom-l}}{\documentclass{amsart}}
+
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Sharp node counts for square cubature]{Orbit bounds and sharp node counts for fully symmetric cubature on the square}
+\author{Bibek Nagpal}
+\email{bibeknagpal2004@gmail.com}
+\subjclass[2020]{Primary 65D32; Secondary 41A55, 13P10}
+\keywords{Cubature, square symmetry, moment matrices, orthogonal polynomials, computer-assisted proof}
+\begin{document}
+\begin{abstract}
+We determine the minimum sizes of fully symmetric cubature rules for uniform area on the square at degrees 13, 15, 17 and 19. With real nodes anywhere in the plane and real weights the minima are respectively 36, 44, 57 and 68. For positive rules supported on $[-1,1]^2$ the respective minima at degrees 13, 15 and 17 are 37, 48 and 57. At degree 11 we certify completeness for the 28-node systems with at most twelve unknowns. The proofs combine a degree-uniform orbit bound with simultaneous moment extensions and elimination of unknown weights by comparing reproducing kernels. The exclusions use exact arithmetic. Root isolation and contraction tests certify the required real solutions.
+\end{abstract}
+\maketitle
+
+\section{The minimum problem}
+Let $L$ be area divided by four on $[-1,1]^2$. A rule is a finite real weighted sum of point evaluations. We require equality with $L$ on every polynomial of total degree at most $d$, and invariance of the weighted set under independent coordinate sign changes and interchange. Merge repetitions and discard zero weights. Let $N_d$ denote the least number of nodes, allowing real nodes in $\R^2$ and signed weights. For $N_d^+$ we require $\omega_i>0$ at every orbit and restrict the support to $[-1,1]^2$.
+
+\begin{theorem}\label{main}
+The sharp counts and remaining intervals are as follows. Every upper endpoint in the positive column is attained in the open square.
+\[
+\begin{array}{c|rrrrrr}
+d&13&15&17&19&21&23\\ \hline
+N_d&36&44&57&68&[80,85]&[89,101]\\
+N_d^+&37&48&57&[68,72]&[80,85]&[89,101]
+\end{array}
+\]
+At degree 13 precisely three inequivalent real rules have 36 nodes. Here equivalence forgets the ordering of orbits and the choice of representative.
+\end{theorem}
+
+\begin{theorem}\label{eleven}
+At degree 11, among 28-node configurations with at most twelve scalar unknowns including orbit weights, exactly three inequivalent rules have positive weights and interior nodes. All have one axis orbit, two diagonal orbits and two general orbits. Table~\ref{counts} gives the complete algebraic count in invariant coordinates.
+\end{theorem}
+
+The distinction between counting parameters and proving a minimum is substantial. At degree 15, for instance, an equation count alone cannot exclude special solutions in an overdetermined system. Conversely, the twelve-unknown hypothesis in Theorem~\ref{eleven} matters. The 28-node configuration with two axes, three diagonals and one general orbit has thirteen unknowns and admits positive interior rules \cite[Sec.~11]{Z}.
+
+\paragraph{Relation to earlier work.}
+Rabinowitz and Richter \cite{RR} sought economical symmetric formulas, and Mantel and Rabinowitz \cite{MR} optimized consistency constraints. Gatermann \cite{G} uses representations to reduce symmetric cubature systems. Cools and Haegemans \cite{CH} study the square under different symmetry constraints. A rule invariant only under a rotation or under the two axis reflections need not meet our symmetry requirement. Even for full symmetry, a local existence certificate leaves open the possibility of smaller rules.
+
+A.~Taieb Zaidi \cite[Thm.~9.1, Prop.~9.2, Tables 8 and 11]{Z} proves the degree-11 minima 25 and 28 and explicitly identifies a completeness assumption for the restricted enumeration and degree-13 minima. We remove this assumption. The counts and the three interior examples in the restricted degree-11 problem are already reported in \cite[Sec.~9.2, Table~11]{Z}. We use Taieb Zaidi's rational parametrizations \cite{data} to establish attainment. Our upper bounds on the numbers of solutions do not depend on those data. The degree-13 classification uses an independent elimination. Known positive witnesses include the 57-node rule of Diallo and Worku \cite[Table 3]{DW} and the certificates in \cite{Z,data}. A 68-node formula at degree 19 was already reported by Verlinden and Cools \cite{VC}. No priority claim for that node count or identification of their coordinates with ours is needed.
+
+We derive obstructions for each orbit type and apply them to \emph{every} smaller configuration, including unbalanced ones. We evaluate an alternating form on four weighted spaces, then use the small dimension left over in the evaluation matrices to compare weights across spaces. For comparison, the full-symmetry lower bounds $B$ in \cite[Table 14]{Z} at degrees $13,15,17,19,21,23$ are respectively $32,40,49,60,72,84$. The minimum parameter-balanced sizes there are $36,44,57,68,84,96$. Our first four real minima coincide with those balanced counts even though we impose no balance hypothesis. At degree 17 the unknowns can instead be taken to be just two successive layers of moments. We give the mathematical reductions below. The accompanying computational supplement gives the exact case generators, elimination steps and tests of every inversion used in the finite computations.
+
+\section{Four weighted spaces}\label{spaces}
+Put $X=x^2,\ Y=y^2,\ s=X+Y,\ B=4XY,\ A=(X-Y)^2=s^2-B$. From now on degree in $X,Y$ counts half the original degree. Averaging over the group and applying the fundamental theorem of symmetric polynomials reduces exactness to
+\begin{equation}\label{moment}
+ L(s^iB^j)=4^j\sum_{\ell=0}^i
+ \frac{\binom i\ell}{(2\ell+2j+1)(2i-2\ell+2j+1)},
+ \qquad i+2j\le \lfloor d/2\rfloor .
+\end{equation}
+The right side follows by integration of monomials. Write $(c,a,b,g)$ for the counts of center, axis, diagonal and general orbits. Their sizes are $1,4,4,8$, with $c\in\{0,1\}$. We use total orbit weights $\omega_i$ for normalized area. Special orbits are $P_m(z)=(s,B)=(z,mz^2)$ with $m=0$ for axes and $m=1$ for diagonals, $z>0$. The center is $O=P_m(0)$. General orbits have $AB\ne0$.
+
+For $d=4t+1$ or $4t+3$ take $f=A^\alpha B^\beta$, $\alpha,\beta\in\{0,1\}$, and $k=t-\alpha-\beta\ge0$. Let $v$ list a basis through degree $k$ and $u$ the homogeneous layer of degree $k+1$. We often use
+\[
+ e_{j,i}=s^{j\bmod 2}A^{\lfloor j/2\rfloor-i}B^i,\qquad 0\le i\le\lfloor j/2\rfloor .
+\]
+These form a basis by triangular change from $s^{j-2i}B^i$. Set $h(k)=\lfloor(k+2)^2/4\rfloor=\dim v$. Denote by $n_f$ the number of contributing orbits. In the order $1,A,B,AB$ these counts are
+\begin{equation}\label{numbers}
+ a+b+g+c,\quad a+g,\quad b+g,\quad g .
+\end{equation}
+Write $Q$ for the proposed rule on all polynomials, $V$ for the matrix with columns $v(P_i)$ on contributing orbits and $W=\diag(\omega_i f(P_i))$. Then
+\[
+ G=L(fvv\T)=VWV\T,\qquad H=Q(fuv\T),\qquad
+ D=Q(fuu\T)-HG^{-1}H\T .
+\]
+The matrix $G$ is positive definite since $f$ is positive almost everywhere. The enlarged moment matrix factors through the same $n_f$ columns. Taking its Schur complement gives
+\begin{equation}\label{rank}
+ e:=n_f-h(k)\ge0,\qquad \rank D\le e .
+\end{equation}
+Call $e$ the defect. A block is tight when $e=0$. The full block uses $f=1$. The two local blocks use $A$ and $B$, respectively. Among the special orbits, the axis side contributes only to the $A$ block and the diagonal side only to the $B$ block. This argument, including the nonsingularity of the prescribed $G$, applies over $\mathbb C$ with ordinary transpose.
+
+The basic orbit ranks in \eqref{rank} specialize the evaluation bounds discussed in \cite[Thm.~6.4]{Z}. The next step follows the strategy of M\"oller \cite{M} of bounding the dimension of missing evaluations by a skew form. Here the two multiplications have degree two in the squared variables. We evaluate the resulting form separately on each of the four spaces, so the bound distinguishes the two special sides even for signed weights.
+
+\begin{theorem}[Orbit bound]\label{orbit}
+For degree $4t+3$ and each multiplier above,
+\[
+ n_f\ge h(k)+\left\lfloor\frac{k+1}{4}\right\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Write $r=k+1$. Only $r\ge4$ requires proof. Here $H=L(fuv\T)$ is known. Let $T$ be the exact integral counterpart of $D$. Regard both as forms on homogeneous degree $r$ by projecting away all lower degrees. For homogeneous symmetric $p,q$ of degree $r-2$, set $P=XY$, $F=X^2+Y^2$ and
+\[
+ \Delta_C(p,q)=C(Fp,Pq)-C(Pp,Fq).
+\]
+The cross terms of the projections agree for $D$ and $T$. The unprojected products cancel identically in the difference. Thus $\Delta_D=\Delta_T$ and $\rank\Delta_T\le2\rank D$.
+
+Up to a positive constant, multiplication by $(X-Y)^\alpha$ identifies the weighted space with the symmetric or alternating part of a product measure on $[0,1]^2$ with marginal $X^\lambda\,\dd X$, $\lambda=\beta-1/2$. Every alternating polynomial is divisible by $X-Y$. Put $n=r+\alpha$, $\epsilon=(-1)^\alpha$, $m=\lfloor r/2\rfloor$. Use columns
+\[
+ E_i^{(j)}=X^iY^{j-i}+\epsilon X^{j-i}Y^i,\quad
+ j=n-2,\quad 0\le i<m .
+\]
+At degree $n$ the residual is obtained by replacing each power with the monic orthogonal polynomial of that degree. Indeed the difference has lower degree and the product is orthogonal to all lower total degrees. If $H_i$ is the squared monic norm, these residuals are orthogonal up to reflection, with squared norms $2H_iH_{n-i}$ for $i<n/2$ and $4H_i^2$ for a symmetric middle column.
+
+Multiplication by $P$ shifts the index by one and multiplication by $F$ adds the columns at indices $i,i+2$ of the new degree. Consequently $\Delta_T$ is skew tridiagonal. Its superdiagonal at $0\le i\le m-2$ is, up to the common measure factor,
+\[
+ c_i(H_{i+2}H_{n-i-2}-H_{i+1}H_{n-i-1}),
+\]
+where $c_i=2$ except for the last edge when $\alpha=0$ and $r$ is even, where $c_i=4$. This follows also by reflecting $E_{n-j}^{(n)}=\epsilon E_j^{(n)}$ at the last index.
+
+Rodrigues' expression $X^{-\lambda}(\dd/\dd X)^j[X^{j+\lambda}(X-1)^j]$ has leading coefficient $\Gamma(2j+\lambda+1)/\Gamma(j+\lambda+1)$. Integrating by parts $j$ times against $X^j$ gives
+\[
+ H_j=\frac{(j!)^2\Gamma(j+\lambda+1)^2}
+ {(2j+\lambda+1)\Gamma(2j+\lambda+1)^2}.
+\]
+For both half-integer exponents $H_j/H_{j-1}=(1-z/4)^2/[16(1-z)]$ with $z=(2j+\lambda)^{-2}$. This decreases strictly with $j\ge1$. Since $i+2<n-i-1$, no edge vanishes. The largest even leading principal minor is the product of alternating squared edges. Hence the rank is $2\lfloor m/2\rfloor$, which proves the result by \eqref{rank}.
+\end{proof}
+
+The argument also works for any product measure in the squared variables for which the corresponding marginal norm ratios for the chosen multiplier are strictly monotone. More generally, it only requires inequality of the paired ratios above and nondegenerate moments. The improvement concerns individual orbit counts. For example, at degree 19 the four bounds give $(10,7,7,4)$, whereas the elementary ranks give $(9,6,6,4)$. Separately the space $x\,q(X,Y)$, $\deg q\le t$, gives $a+b+2g\ge\binom{t+2}{2}$ by counting evaluation directions. None of these inequalities assumes a parameter count.
+
+The orbit inequalities will enter the case analysis together with kernel orthogonality. In particular, a count that attains the elementary rank bound forces a square evaluation matrix, a standard setting for recovering cubature nodes by moment methods \cite{CHu,ABM}.
+
+\section{Eliminating weights at small defect}\label{kernels}
+Write $R=u-HG^{-1}v$, $Z=[R(P_i)]$, $K(P_i,P_j)=v(P_i)\T G^{-1}v(P_j)$ and $C=W^{-1}-V\T G^{-1}V$. We have $D=ZWZ\T$ and $VWZ\T=VWC=0$. The joint row rank of $Z,C$ is at most $e$, even after restriction to any subset of columns.
+
+\begin{lemma}[Compressed correction]\label{compressed}
+For $e>0$ and any $n_f$ by $e$ matrix $S$,
+\begin{equation}\label{adj}
+ ZS\adj(S\T CS)S\T Z\T=\det(S\T CS)D .
+\end{equation}
+For $e=0$ we have $C=0$.
+\end{lemma}
+\begin{proof}
+Take the rows of $U$ to be a basis of $\ker(VW)$, written as rows. The row space of $V$ is nondegenerate for $W$ because $G$ is invertible. Its orthogonal complement has invertible Gram matrix $J=UWU\T$. Inverting the Gram matrix of the stacked basis gives $C=U\T J^{-1}U$. Write $Z=TU$. Apply the determinant and adjugate product identities to $(US)\T J^{-1}(US)$ and use $D=TJT\T$. This includes singular $US$.
+\end{proof}
+
+In the homogeneous layer take three consecutive entries, renumbered $0,1,2$. Their products satisfy $u_0u_2=u_1^2$. Set $D_*=HG^{-1}H\T$ and $\delta=(D_*)_{02}-(D_*)_{11}=D_{11}-D_{02}$. Define $q(z)=z_1^2-z_0z_2$ and $\pi(z,w)=q(z+w)-q(z)-q(w)$. At defect two, with $ZS=[z,w]$ on those rows and $S\T CS=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)$, \eqref{adj} gives
+\begin{equation}\label{two}
+ \delta(ac-b^2)=c q(z)+a q(w)-b\pi(z,w).
+\end{equation}
+At defect one, $Z_i$ and $Z_j$ are proportional and for distinct indices
+\begin{equation}\label{one}
+ \delta K(P_i,P_j)+(Z_i)_1(Z_j)_1-(Z_i)_0(Z_j)_2=0 .
+\end{equation}
+Indeed $Z_i=T U_i$ with $U_i$ scalar, so the product difference is $\delta C_{ij}$. At defect zero distinct points are kernel-orthogonal and $K(P_i,P_i)=1/(\omega_i f(P_i))$.
+
+\paragraph{Comparison on three axes.}
+Let $p(x)=\prod_i(x-a_i)=x^3+u_1x^2+v_1x+w_1$ for three distinct axis abscissae. Write $b(x)=(1,x,x^2)\T$. In each of two defect-two blocks $f=1,A$, reduce three residuals modulo $p$ and the kernel in both arguments, obtaining $M_f b(x)$ and $b(x)\T H_f b(y)$ respectively. Then $\det M_f=0$. Put
+\[
+ J_p=\begin{pmatrix}v_1&u_1&1\\u_1&1&0\\1&0&0\end{pmatrix},
+ \quad N_f=J_p\adj M_f,\quad P_f=H_f\adj M_f .
+\]
+For any column $c$ of $\adj M_f$ write $\sum_i b(a_i)\lambda_i=c$. If $\rank M_f=2$, the restricted residuals span the joint row space on these axes. Thus the restricted correction annihilates $\lambda$. At lower rank $c=0$. Lagrange interpolation and the correction equation give
+\[
+ p'(a_i)\lambda_i=b(a_i)\T J_pc,\qquad
+ \lambda_i/(\omega_i f_i)= b(a_i)\T H_fc .
+\]
+Consequently for every pair of columns $j,l$ we have
+\begin{equation}\label{compare}
+ (b\T P_1)_j(b\T N_A)_l-x^2(b\T P_A)_l(b\T N_1)_j
+ \equiv0\pmod p .
+\end{equation}
+This eliminates all three weights without inverting a cofactor. More generally a defect-$e$ block restricted to $e+1$ orbits admits the same null-vector argument using maximal minors of $e$ residual rows.
+
+\section{Completeness at degrees 11 and 13}
+\subsection{Degree 11 with at most twelve unknowns}
+Four digits denote $cabg$. The node count forces $c=0$ and $a+b+2g=7$. The number of variables is $14-g$, so $g=2$ or 3. Here put $p=XY$, $v=(1,s,s^2,p)\T$. The last two components $r,t'$ of $sv-L(svv\T)G^{-1}v$ have coprime restrictions to either special type by \eqref{moment}. Four contributing orbits would force both to vanish, excluding $g=3$. This also excludes zero weights and coincidences in the five-orbit rows, since reduction to four leaves a special point and fewer violate rank.
+
+For five orbits their evaluation rows span one dimension. Thus $h=t'-\xi r$ vanishes on the support, or $h=r$ on the exceptional chart. Take $z=r$ or $t'$ respectively. Its special values are nonzero. Since $C=\lambda zz\T$ on evaluations, the three special points satisfy
+\begin{equation}\label{triple}
+ K_{jk}z_i-K_{ij}z_k=0 .
+\end{equation}
+For mixed types denote the singleton abscissa by $a$ and the others by $b,c$. Put $B_1=b+c,C_1=bc$. Take $h(a)=0$ and both coefficients of each remainder of $h(b)$ and \eqref{triple} modulo $b^2-B_1b+C_1$, replacing $c$ by $B_1-b$. Both orders occur. The quotient dimension in $a,B_1,C_1,\xi$ is at most 9 for repeated axes and 7 for repeated diagonals. On the exceptional chart both ideals contain 1. In \code{upper.py}, respectively 31 and 29 ideal members on the finite charts, and 14 on each exceptional chart, suffice. Each is obtained by cancelling leading terms of polynomial multiples. Monomials outside their leading ideals span by descent in graded reverse lexicographic order. Interpolation at distinct points bounds the number of points by this dimension.
+
+For a pure triple write $h(x)=\ell x^3+dx^2+ex+j$ on that type. The leading two coefficients never vanish together. Three roots require $\ell\ne0$. Substitute $B_1=-d/\ell-a$, $C_1=e/\ell-aB_1$ in the remainders of \eqref{triple}. Each numerator vanishes for all three choices of $a$. Taking pseudo-remainders modulo $h(a)$ and the gcd of their coefficients away from $\ell=0$ gives $\xi+33/74$ for axes and $\xi-1/2$ for diagonals. Both exceptional gcds are 1.
+
+The orbit rows and previously reported counts in Table~\ref{counts} follow \cite[Table~11]{Z}. There the complex counts include orbit labels, whereas the real-node and positivity counts forget labels. We retain labels through the interior test to expose the multiplicities. The real-invariant column also counts parameters for which no real choice of node coordinates exists.
+
+\begin{table}[ht]
+\centering
+\caption{Degree 11 with 28 nodes and at most twelve unknowns. Counts are labeled except in the last column. Column three counts real invariant tuples. Positivity in column five requires real nodes.}\label{counts}
+\small
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{crrrrrr}\toprule
+$cabg$&Complex&Real&Real nodes&Positive&Positive interior&Classes therein\\\midrule
+0013, 0103 (each)&0&0&0&0&0&0\\
+0032&12&12&0&0&0&0\\
+0122&28&28&16&16&12&3\\
+0212&36&4&0&0&0&0\\
+0302&12&12&12&0&0&0\\\bottomrule
+\end{tabular}
+\end{table}
+
+The parametrizations of Taieb Zaidi \cite[Sec.~9.2]{Z} supplied in \cite{data} attain these bounds. For each squarefree parameter polynomial the checker verifies all moments, invertible denominators, separation by a linear form and pairwise distinct $s$ values in the rational quotient. Powers of $\xi=t'/r$ have rank at least $1,7,9,1$ respectively in the last four rows. A nonzero minor modulo $1000003$ proves this lower bound over $\Q$, since denominators are checked and degree is preserved. This certifies distinct slopes, hence distinct triples. Unit pivots after the same reduction certify nonsingular moment Jacobians.
+
+For a fixed triple, $\lambda=-K_{ij}/(z_i z_j)$ determines the special weights by the diagonal entries. Subtract their contributions from $G,L(svv\T)$ to get $G',J'$. The map $G'y\mapsto J'y$ on the image is well defined by the two remaining independent evaluation columns and nonzero weights. Those columns are its eigenvectors with eigenvalues the two general $s$ values. Each triple already has a witness with distinct eigenvalues. Normalizing the eigenvectors by their first entries and using a left inverse recovers the general points and weights uniquely. Hence the label factors $3!2!$ or $2!2!$ exhaust the solutions. Disjoint complex enclosures, sign changes isolating real roots and interval sign tests on the squared-coordinate quadratic give Table~\ref{counts}. This proves Theorem~\ref{eleven}.
+
+\subsection{Degree 13}
+For $V=(1,s,s^2,B,s^3,sB)\T$ denote its first $j$ entries by $V_j$. The four rank bounds are $(6,4,4,2)$. Up to 36 nodes they leave
+\[
+ 0222,\ 1222,\ 1113,\ 0123,\ 0213,\ 0232,\ 0322 .
+\]
+For 1113 the full kernel on the center, axis and diagonal must vanish pairwise off the diagonal. Eliminate the diagonal abscissa by a resultant of its two equations. The gcd with the remaining axis equation is 1. For 0123 and 0213 let $a$ be the singleton abscissa and $f$ its nonvanishing local multiplier ($A$ or $B$). Both full and local blocks are tight. Let $q$ be the local kernel based at that singleton using $V_4$. It vanishes on the general points. With $k_i=L(q(s-a)s^i)$ and $l_i=L(q(s^2-f)s^i)$ the matrix with rows
+$(k_0,k_1,k_2),(k_1,k_2,k_3),(l_0,l_1,l_2)$
+has rank at most two by support. Its determinant is coprime in $a$ to the reciprocal-weight equation $K(a,a)-a^2q(a)=0$ in either case.
+
+For two general points put $H_0=L(AB)=32/525$. Under the normalized $AB$ weight, $s$ has mean $\mu=10/9$, variance $\sigma=400/6237$, and $B$ has mean $\nu=20/21$. The tight two-dimensional Gram matrix forces distinct $s$ values and positive modified weights. Hence, with $z=s-\mu$, the general pair has algebra
+\begin{equation}\label{pair}
+ z^2=Tz+\sigma,\qquad B=\nu+Uz .
+\end{equation}
+Indeed the mean of $z$ is zero, and interpolation determines the affine expression. In basis $1,z$ put $W_0=H_0\diag(1,\sigma)$. For a test column $v$, let $E$ be its matrix of coefficient columns in this algebra and $C_0$ multiplication by $AB/f$. The general contribution to $G$ is $E\T W_0 C_0^{-1} E$. If the remaining support has size below $\dim v$, the determinant lemma forces
+\[
+ \Delta(v,f)=\det(C_0-EG^{-1}E\T W_0)=0.
+\]
+Take $Q_A=\Delta(V_3,A)$, $Q_B=\Delta(V_3,B)$ and $Q_0=\Delta(V,1)$. The resultant degrees in $T$ for $(Q_A,Q_B),(Q_A,Q_0),(Q_B,Q_0)$ are $4,8,8$ respectively. They apply in order to 0222 or 1222, to 0232 and to 0322. The first polynomial of each pair has constant leading coefficient in $U$. The linear remainder of the second has unit leading coefficient in the squarefree resultant algebra. Substitution verifies both equations.
+
+Subtract the general contribution, computed as $H_0$ times the constant term of $s^iB^j/(AB)$ in \eqref{pair}, to obtain $M_{ij}$. The separate axis and diagonal moments of order $l\ge2$ are
+\begin{equation}\label{sides}
+ M_{l,0}-M_{l-2,1},\qquad M_{l-2,1}.
+\end{equation}
+For $j$ abscissae a nonsingular size-$j$ Hankel matrix determines the monic order-$j$ recurrence from $2j$ successive moments. With nonzero constant coefficient one can propagate backwards. Simple roots then give unique weights by Vandermonde inversion. All inverses here are certified by gcd tests. Recover the two-point sides from orders 2 through 5 and check order 6. In the quartic algebra the discrepancy in order 1 is a unit, even allowing a center. For the octics, subtraction gives orders 0 and 1 on the three-point side and hence its recurrence. All sixteen moments hold.
+
+Taieb Zaidi reports the split of the real-node rules between these two configurations in \cite[Table~11]{Z}. Our reconstruction gives the following independent check. The octics have respectively four and six real roots. Rational isolation gives one real-node rule for 0232 and two for 0322. Only the former has positive weights, and it has exterior nodes. The checker uses discriminants and coefficient signs for positive support roots, shifted coefficients for upper bounds, and Hankel definiteness for weights. On the general pair it tests traces and norms of $s,B,A,2-s,4-4s+B$ as needed. Since $X,Y$ solve $t^2-st+B/4=0$, strict failure of an upper-bound test excludes the boundary as well. Section~\ref{existence} supplies the 37-node rule.
+
+\section{Degree 15 and the cost of positivity}
+We split the proof by the number $g$ of general orbits. For $g=3$ we exclude rules below 44 nodes and test positivity on the remaining candidates. For $g=2$ the general pair is fixed, and the moments left on the axes and diagonals give both the 44-node construction and the last positivity obstructions below 48. Section~\ref{existence} supplies the positive 48-node rule.
+
+We retain $V,V_j$. Write $R$ for the full residual of $(s^4,s^2B,B^2)\T$ against $V$, and $(r,t')$ for the local residual of $(s^3,sB)\T$ against $V_4$ with multiplier $f=A$ or $B$ corresponding to type $m=0$ or $1$. The two local restrictions have gcd 1, so a local block containing a special point cannot have just four orbits. Combining this with \eqref{numbers} and $c+4(a+b+2g)<48$ leaves the following sorted special counts, with either center status when feasible:
+\[
+\begin{array}{c|l}
+g&(\min(a,b),\max(a,b))\\\hline
+2&(3,3),(3,4)\\
+3&(2,2),(2,3)\\
+4&(0,1),(0,2),(0,3),(1,1),(1,2)\\
+5&(0,0),(0,1)
+\end{array}
+\]
+
+\paragraph{Five general orbits.}
+At six total orbits $R$ must vanish on the support, but $R(O)\ne0$ and the three components on either special type have gcd 1. With seven orbits there is a center and a special point. Proportionality fails since the components of $R(O)\times R(P_m(a))$ have gcd $a$. In particular the configurations 0105 and 0015 attributed to a 44-node formula in the discussion of Table~14 of \cite{Z}, citing Stroud \cite{S} and Cools and Haegemans \cite{CH}, cannot hold under the stated symmetry. This conclusion concerns the orbit assignment only. We have no need to identify the original tabulated coordinates.
+
+Here is a small certificate of the six-orbit obstruction. Clear denominators in the last two components of $R$ after restriction, divide by positive content, and reduce modulo 17. In the axis and diagonal cases respectively the resulting pairs $(U,V')$ are
+\begin{align*}
+ &(a^3-7a^2+8a-4,\ a^2+4a+3),\\
+ &(-3a^4-5a^3-3a^2-2a+1,\ a^4-a^3+3a^2+5a+8).
+\end{align*}
+The dot products with $(5a-1,-5a^2+5a-1)$ and $(6a^3-7a-8,a^3-3a^2+8a-1)$ respectively equal 1 modulo 17. Both degrees are preserved, so the integer resultants are nonzero. The main checker also computes the gcds directly over $\Q$.
+
+\paragraph{Four general orbits.}
+If one side is empty, its local block is tight. Then $G^{-1}L(fsV_4V_4\T)$ represents multiplication by $s$ on the general points, by conjugating with the evaluation matrix. The relation $r=0$ expresses $B$ as a polynomial in $s$ since its coefficient is a nonzero constant. Divide by $f$ in this algebra and subtract general moments from $L(s^i)$ for $1\le i\le7$. The residual Hankel determinant of order four starting at index 1 is nonzero for either choice, impossible for at most three noncentral abscissae.
+
+Otherwise let $a$ be a singleton abscissa and write $P=P_m(a)$. Then $k=r(P)t'-t'(P)r$ vanishes on that side and the general points by defect one. Also $h=R\T(R(O)\times R(P))$ vanishes on the support. With a center this follows from rank at most two and independence of those columns, without one from rank at most one. Only the opposite side contributes to $d_i=L(ks^i)$ for $1\le i\le4$. The three minors of the two-by-three Hankel array have gcd 1 in $a$, forcing exactly two contributing abscissae. Hence the leading two-by-two determinant is nonzero by Vandermonde factorization. Reduce the opposite restriction of $h$ by their support quadratic using pseudo-division. The coefficient gcd after removing $a$ has degree 12. In this quotient algebra recover the opposite moments by dividing the modified weights by $k$ on the quadratic support and using its recurrence. Obtain the center mass from $L(k)$ by subtraction and division by $k(O)$. All divisions pass unit tests. After subtracting those contributions from $L((s-a)V_5V_5\T)$ the remaining matrix has unit determinant in the quotient, contradicting rank at most four.
+
+\paragraph{Three general orbits.}
+Choose a side with two specials and put $w=t'-mr$. Denote restricted polynomials by subscripts 0. Then $r_0,w_0$ are coprime of degrees three and two. At defect one a combination vanishes on all five contributing points. Its restriction has the two special roots. Write $d$ for its third root, including infinity for a quadratic. In the finite chart the combination and pair polynomial are
+\[
+ h=r w_0(d)-w r_0(d),\qquad p(s)=h(P_m(s))/(s-d).
+\]
+At infinity use $w,w_0$. For pair roots $\alpha,\beta$ the reciprocal modified weight at $\alpha$ is
+\[
+ K(\alpha,\alpha)-K(\alpha,\beta)w_0(\alpha)/w_0(\beta)
+\]
+by the rank-one correction. Coprimality permits this division in the finite chart. At infinity replace $w_0$ by $r_0$, which gives the same ratio where both are defined. Computing in the quadratic algebra and subtracting the pair gives general modified moments $M_i$ through index 5.
+
+The Hankel matrix $H_3=(M_{i+j})_{0\le i,j<3}$ is invertible at an actual rule. Otherwise two general points share $s$ but differ in $B$, forcing the affine-in-$B$ polynomial $h$ to vanish on a vertical line. The line cannot contain a pair point. Three such collinear evaluations of $V_4$ are dependent, giving the unique weighted kernel relation supported there, whereas the residual relation is nonzero at both pair points. The line must therefore have $s=d$ in the finite chart and is impossible at infinity. The coefficient of $B$ in $h$ at $d$ is coprime to the numerator of $\det H_3$.
+
+Now multiplication by $s$ is $H_3^{-1}(M_{i+j+1})$. Solve with $H_3$ for the interpolant of $f$ using $L(f^2s^i)$ less the modified pair moments of orders $i+2$, $0\le i\le2$. Divide by this invertible multiplication operator and undo the pair factor $s^2$ by backward recurrence. Subtracting both contributions leaves opposite moments $o_i$ including any center. Necessarily
+\[
+ \det(o_{i+j+1})_{0\le i,j<4}=0.
+\]
+The reduced numerator and denominator both have degree 11 in choice of the pair side. The nonzero limit excludes infinity since the preceding operations are regular at any actual solution there. The shifted order-three determinant has numerator coprime to the order-four numerator, ruling out two opposite points. For three opposite points the two degree-11 polynomials have 3 and 9 real roots. At every isolated root a rational interval calculation gives a negative principal minor of a required positive semidefinite matrix. These are moment matrices of the pair, modified general or opposite measure, including shifts by $s$, upper bounds minus $s$, or on general points factors $B,A,4-4s+B$. All multipliers are nonnegative on the required support. The supplement records a rejecting minor per root.
+
+\paragraph{Two general orbits.}
+One extra degree in \eqref{pair} fixes $T=L(ABz^3)/(H_0\sigma)=-4/585$ and $U=L(ABBz)/(H_0\sigma)=12/5$. Trace and norm certify positive $s,A,B$ on this pair. For two triples \eqref{sides} determines both cubics by orders 2 through 7. Backward recurrence gives a first moment discrepancy of magnitude $3068288/345989475$, unaffected by a center. For four axes, assigning the missing first moment to that side violates positive semidefiniteness of its order-four Hankel matrix shifted once. For four diagonals the axis triple fails already at shift two.
+
+For the 44-node count previously reported in \cite{Z}, we give an explicit reconstruction with orbit pattern 0342. Assign the missing moments 0 and 1 to the diagonal side. Its order-four Hankel pencil and the axis cubic have distinct positive roots by rational root counts. Their Vandermonde solutions reproduce the sequences by recurrence. The checker verifies all twenty equations \eqref{moment}. This proves $N_{15}=44$ and $N_{15}^+\ge48$.
+
+\section{Two shared layers and degree 17}
+Moment extensions and multiplication operators are standard tools for finding finite cubatures \cite{ABM,CHu}. Here the four weighted blocks must extend the same signed functional. We exploit only necessary algebraic conditions, so positivity of the extension is immaterial. For degree $4t+1$ introduce only
+\[
+ x_i=Q(e_{2t+1,i}),\qquad y_i=Q(e_{2t+2,i}).
+\]
+These $2t+3$ variables specify $H$ and $Q(fuu\T)$ in all four blocks simultaneously. When both basis degrees are odd the product is a sum of adjacent entries because $s^2=A+B$. Impose all minors of $D$ of size $e+1$. If $e=0$, put $J=Q(fsvv\T)$ and $P=Q(fBvv\T)$. The matrices $G^{-1}J,G^{-1}P$ are simultaneously similar to diagonal multiplication matrices by the invertible evaluation transpose. Thus
+\begin{equation}\label{comm}
+ JG^{-1}P=PG^{-1}J .
+\end{equation}
+Only the skew equations on the top degree of $v$ are needed here. These are necessary conditions for signed rules as well.
+
+At degree 17 the base dimensions are $9,6,6,4$. When there are exactly nine orbits a center and two specials are impossible by the center resultant test of degree 13, now for all type pairs. Two axes and two diagonals are also impossible in this tight case. Indeed reduce $K_{00}(x,u-x)$ modulo the axis quadratic $x^2-ux+v$, where subscripts denote special types. Its constant remainder must vanish. Write the cross-kernel remainder as $a(y)+xb(y)$. Both polynomials vanish at the two diagonal abscissae. Thus the coefficient matrix in degrees 0 to 3 of
+\[
+ \frac{a(Y)b(Z)-a(Z)b(Y)}{Y-Z}
+\]
+has two independent null vectors, the two evaluation columns. Four order-three minors together with the constant remainder give the unit ideal in $\Q[u,v]$.
+
+After these tests every count below 57 is bounded componentwise by one of
+\[
+ \underbrace{0244,\ 0424,\ 1234,\ 1324,\ 0135,\ 0315}_{\text{direct rational elimination}},\qquad 0334 .
+\]
+The programs from degree 17 onward move the center digit to the end. For example, $0334$ here appears as \code{3340} in the verifier.
+
+This finite comparison is repeated in \code{degree17/verify.py}. Decreasing the counts preserves the imposed rank bounds and a tight block stays tight or violates the basic rank inequality. For the first six cases the minors and \eqref{comm} give rational Gr\"obner basis $\{1\}$ after eliminating variables with nonzero constant linear coefficient.
+
+For 0334 the tight $AB$ equations remove three $y$ variables, leaving five $x$ and three $y$ variables, eighteen minors and one commutation equation. Give $x,y$ weights 1 and 2 respectively. In the 976 columns of weight at most 6, take rational row echelon forms and append products of reduced rows by individual variables where they fit. The rank reaches 807 with a row supported only on the constant column. Every operation stays in the ideal. No assertion of completeness of this bounded reduction is necessary. This proves $N_{17}\ge57$.
+
+\section{Degree 19}
+With four general orbits, the same moment calculation constructs a 68-node rule and excludes both smaller configurations in this family. For the remaining cases we compare the corrections on three axes or on a pair of special points and the center.
+
+The first three blocks each have $\delta\ne0$. At defect one the proportionality minors and \eqref{one} on two special points generate the unit ideal over $\Q$ for each permitted type pair. Divide same-type minors by the difference of abscissae, and treat a contributing center as either type at zero. Thus defect one permits at most one such point. The exact bases are recomputed in \code{degree19/earlier/odd.py}. With Theorem~\ref{orbit} this leaves, below 68,
+\[
+ 0444,\ 1444,\ 0335,\ 1136,\ 1316,\ 1226,\ 1335 .
+\]
+
+\paragraph{Four general points and attainment.}
+Verlinden and Cools \cite{VC} previously reported 68 nodes. We attain the lower bound by reconstructing the general orbits from the tight $AB$ block. For $v=(1,s,A,B)\T$ let $E=L(ABvv\T)$ and $S=E^{-1}L(ABsvv\T)$. Then $S$ represents multiplication by $s$. It is $E$-self-adjoint with four distinct eigenvalues in $(0,2)$, and the first coordinate vector $e_1$ is cyclic. Fit the unique cubic $b$ with $b(S)e_1=e_4$. Put $B_*=b(S)$ and $A_*=S^2-B_*$. Since $Se_1=e_2$ and $S^2e_1=e_3+e_4$, the four functions of $S$ realize this basis. The spectral weights of $e_1$ are positive by cyclicity. Both $EA_*$ and $EB_*$ are positive definite, giving positive distinct squared coordinates via $X+Y=s$, $4XY=B$. The checker verifies the modified moments through degree five and divides by $A_*B_*$ to recover ordinary weights.
+
+Equation \eqref{sides} fixes orders 2 through 9 on each side. The two four-point recurrences give a first moment mismatch of $6401785216/1598210823825$, excluding 0444 and 1444. For 0454 assign the missing moments of orders 0 and 1 to the diagonal side. The axis quartic has four simple positive roots and the diagonal Hankel pencil has five simple positive roots. The recurrences reproduce all 30 moments by exact substitution. This gives 68 real nodes. The axis moment matrix fails positive semidefiniteness.
+
+\paragraph{Three axes, three diagonals, five general points, no center.}
+The full and $A$ defects are both two. Reduce the 27 coefficients in \eqref{compare} modulo the two determinants $\det M_1,\det M_A$. Reduce also their products by $u_1,v_1,w_1$. The 108 rows have rational rank 51 on 51 monomials including 1. To see the contradiction, evaluate the monomial column at the coefficients of a proposed axis cubic. Every row annihilates this column, so full column rank forces it to vanish. Its constant entry is 1. This excludes 0335.
+
+\paragraph{Six general points and a center.}
+The full defect is two. Take two special points of one type at distinct $x,y>0$. Write $O',X',Y'$ for the residual columns at the center and the pair. The components of $O'\times X'$ have gcd $x$. Thus $E'=[O',X',Y']$ has rank exactly two. Each column $(c,l,r)\T$ of $\adj E'$ annihilates the restricted correction as well. Put $a=K(0,x),b=K(0,y),k=K(x,y)$. Then
+\[
+ lC_{xx}=ac+kr=:L_*,\qquad rC_{yy}=bc+kl=:N_*,
+ \qquad cC_{00}=al+br .
+\]
+Multiplying \eqref{two} by $lr$ gives
+\[
+ \delta(L_*N_*-k^2lr)-L_*r q(Y')-N_*l q(X')-klr\pi(X',Y')=0 .
+\]
+If all $c$ vanish, a nonzero column implies $X'\times Y'=0$ and $bX'-aY'=0$. Dividing by $x-y$ yields the unit ideal in each type.
+
+Divide $\det E'$ by $xy(x-y)$ and the three displayed equations by $(x-y)^2$. In $u=x+y,v=xy$ lexicographic elimination after removing $v=0$ gives a squarefree polynomial of degree 21 in $v$ and a linear equation determining $u$ with unit leading coefficient. Remove the common zeros of the three $c/(x-y)$, leaving degree 15. A linear combination of these denominators is a unit. Dividing the corresponding combination of $(al+br)/(x-y)$ by it determines $C_{00}$. Its multiplication characteristic polynomial is squarefree in both types. Over $\mathbb C$ its roots are the values at the fifteen products counted with multiplicity. Hence a fixed center correction allows at most one unordered pair per type, ruling out three of one type. The two characteristic polynomials are coprime, ruling out two of each type.
+
+\paragraph{The remaining center case 1335.}
+The full defect is three and the $A$ defect two. Recall from Section~\ref{kernels} that $M_f$ records the residuals on the three axes modulo their cubic $p$, and $H_f$ records the restricted kernel. The center contributes only to the full block, increasing its defect from two in case $0335$ to three here. Its extra column $O'$ raises the number of columns to four, so the full rank bound now gives a relation among the center and the three axes together. In the full block the signed minors of $[O',M_1]$ form the vector $(-\det M_1,\adj(M_1)O')$. At rank three it annihilates the transformed correction rows by the joint rank bound, and at lower rank it is zero. If $b(x)\T h$ represents $K(x,0)$ modulo $p$, replace the full columns in \eqref{compare} by
+\[
+ n=N_1O',\qquad l=P_1O'-(\det M_1)h .
+\]
+This gives nine coefficients in addition to $\det M_A=0$. Reduce by this last determinant, take rational row combinations and variable multiples through total degree ten, and cancel powers of $w_1\ne0$. A lexicographic basis of the resulting necessary system expresses $u_1,v_1$ as polynomials in $w_1$ with a sextic $F(w_1)=0$.
+
+Let $n_A,l_A$ be the first entries of $b\T N_A,b\T P_A$. For the Vandermonde matrix $V_0=[b(a_i)]$ put $W_0=V_0\diag(\omega_i a_i^2)V_0\T$. Since $n_A(a_i)=p'(a_i)\omega_i a_i^2 l_A(a_i)$, Lagrange interpolation gives
+\[
+ (W_0)_{ij}=[x^2]\left(x^{i+j}n_A/l_A\bmod p\right),\quad 0\le i,j\le2.
+\]
+The determinants for division by $l_A$ and inversion of $W_0$ are units modulo $F$. Transforming the three axis columns by $V_0^{-1}$ gives residuals $M_A$ and correction $W_0^{-1}-H_A$. For the first two columns the discrepancy in \eqref{two} has gcd 1 with $F$. This excludes the final case and proves $N_{19}=68$.
+
+\section{Positive witnesses and supplementary bounds}\label{existence}
+The positive rules in this section are previously published witnesses. Witherden and Vincent \cite{WV} and Diallo and Worku \cite{DW} report numerical rules on the square. We take all six centers from Taieb Zaidi \cite[Thm.~8.1 and Table~8]{Z}, using the decimal strings in \cite{data}. We recompute the contraction bounds from these inputs. For degrees $13,15,17,19,21,23$ the corresponding configurations are
+\[
+ 1123,\quad 0134,\quad 1244,\quad 0246,\quad 1257,\quad 1259 .
+\]
+Use the unnormalized residual $F$ of \eqref{moment}, multiplying the right side by four, in total orbit weights and free representative coordinates. Let $z$ be the exact decimal center and $J=F'(z)$. The following bounds are checked by rational arithmetic for the first two degrees and with outward-rounded inverse enclosures for the others.
+\[
+\begin{array}{c|c|c|c|c}
+d&\dim z&\rho&\|J^{-1}\|_\infty<&\|J^{-1}F(z)\|_\infty<\\\hline
+13,15&16,20&10^{-50}&10^{12}&10^{-85}\\
+17,19,21,23&25,30,36,42&10^{-52}&10^{20}&10^{-60}
+\end{array}
+\]
+On the closed max-norm box of radius $\rho$, weights lie in $(0,4)$, free coordinates in $(0,1)$ and orbit distinctions persist. Each variable affects only one orbit. With $l=\lfloor d/2\rfloor$ the coefficient sum of each coordinate monomial expansion is at most $2^l$ and its degree at most $2l$. Thus second partials are bounded by $4\cdot2^l(2l)^2$. Multiplying by $\|J^{-1}\|_\infty(\dim z)^2\rho$ gives less than $1/2$. The map $x\mapsto x-J^{-1}F(x)$ is a contraction into the box since the center displacement is below $\rho/2$. This proves the positive upper bounds.
+
+\paragraph{Degree 21.}
+Use the two-layer equations with base dimensions $12,9,9,6$. The center resultant excludes two specials in a tight full block containing the center. With six general points and three on either special side, that local block and the $AB$ block give the unit ideal by \eqref{comm} and \eqref{rank}. With seven general points, two on one side and at most three on the other, the local defects are at most zero and one and the $AB$ defect is one. Weighted reduction through weight five produces a constant in each ordering. These tests exclude all counts below 80.
+
+\paragraph{Degree 23.}
+Theorem~\ref{orbit} and \eqref{one} as at degree 19 leave only 0338 and 0447 below 89. For 0338 use all four order-three full residual minors and the local determinant on the axis triple. Reduce the three coefficients of \eqref{compare} for column zero on both sides and their multiples through multiplier degree two by those five equations. The 30 rows have rank 18 on 18 monomials including 1.
+
+For 0447 let $p$ be the monic axis quartic. Reduce residuals modulo $p$ to coefficient rows. The full determinant and the four maximal local minors vanish by defects three and two. Fix an axis $x$. On the other three axes $y$ the kernel $K_A(x,y)$ is the negative correction entry. Its row and two local residual rows thus have rank at most two there. Append the coefficient row of $p(y)/(y-x)$, which vanishes at just those three axes. The resulting four-row determinant is zero by the Vandermonde change of basis. Take its remainder in $x$ modulo $p$ using the divided difference $(p(y)-p(x))/(y-x)$. The twelve coefficients for the three row pairs together with the five minors give the unit ideal.
+
+At 89 the cases 1139, 1229 and 1319 have full defect two. On the center and a same-type pair impose all four maximal residual minors and the degree-19 center equation from the first three rows and first adjugate column. The same divisions and gcd test apply, giving the unit ideal in each type. The remaining counts 1338 and 1447 are unresolved. This completes Theorem~\ref{main}.
+
+\section{Verification and scope}
+The computational supplement forms part of the proof. Run \code{python reproduce.py} with the pinned packages and assertions enabled. The main calculations are in the folders for degrees 11 through 19. The additional bounds use \code{degree19/earlier} and \code{degree23}. The proof notes give the precise generators and case reductions. The programs regenerate the polynomial systems from \eqref{moment}. The degree-11 rank checks use nonzero minors modulo a prime. The small modular certificate at degree 15 is redundant. The numerical node lists and saved logs are not proof inputs. A separate standard-library program \code{check\_nodes.py} expands eight decimal rules and checks all ordinary monomials using scaled integers. This is a regression test only.
+
+The strongest remaining question within the completed real minima is whether positivity and confinement cost additional nodes at degree 19. The 68-node construction itself fails positivity. Excluding all positive rules of that size would require further arguments about other configurations. Neither the moment obstructions nor the existence tests claim uniqueness of the minimizing rules at degrees 15, 17 or 19.
+
+\paragraph{Data and computation.}
+Abdelhamid Taieb Zaidi supplied the four degree-11 parametrizations and six higher-degree centers \cite{data}. We redistribute the files unchanged under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, with two filenames shortened. The supplement lists their paths and checksums. The verification uses Python, SymPy \cite{sympy} and FLINT with Arb \cite{arb}. It is a computer-assisted proof without formal proof-assistant verification.
+
+\paragraph{Use of AI}
+OpenAI Codex and Claude Code assisted with the mathematical reductions, writing and running verification code, the literature search and drafting the manuscript.
+
+\appendix
+\section{Reproducing the computational proof}
+The PDF attachment \code{verification.zip} contains the programs, input data and proof notes. Save the attachment using a PDF reader with an attachments panel. Extract it into a writable directory. In that directory, with Python 3.12 and optimization disabled, run
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python reproduce.py
+python check_nodes.py
+\end{verbatim}
+The first verification command checks the SHA-256 manifest, launches each degree in a separate interpreter and stops on a failing check. Its two parts can also be run separately using \code{--part main} and \code{--part bounds}. The former checks the sharp results, including the 72-node existence bound. The latter also checks the supplementary intervals. The implementation uses rational elimination for the large unit-ideal calculations at degrees 17 and 21. In the recorded runs the two parts each took about nine minutes on the same machine. The last command checks the rounded rules independently of the symbolic calculations.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Directory & Evidence to inspect\\
+\midrule
+\code{degree11} & Triple bounds, Jacobians and real-root counts\\
+\code{degree13} & Resultants and recovery of the three rules\\
+\code{degree15} & Support recurrences and signs of minors\\
+\code{degree17} & Coverage and the constant row at rank 807\\
+\code{degree19/earlier} & Preliminary filters and exact construction\\
+\code{degree19} & Three-axis and center exclusions\\
+\code{degree23} & Supplementary rank and kernel tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supplied logs are comparisons for the individual programs. The proofs use the computed assertions. The files \code{nodes44.csv} and \code{nodes68.csv} use weights for unnormalized area. The configurations in the input certificates place the center first.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{ABM} M. Abril Bucero, C. Bajaj and B. Mourrain, On the construction of general cubature formula by flat extensions, \emph{Linear Algebra Appl.} \textbf{502} (2016), 104--125. \href{https://doi.org/10.1016/j.laa.2015.09.052}{doi:10.1016/j.laa.2015.09.052}.
+\bibitem{CHu} M. Collowald and E. Hubert, Algorithms for computing cubatures based on moment theory, \emph{Stud. Appl. Math.} \textbf{141} (2018), 501--546. \href{https://doi.org/10.1111/sapm.12240}{doi:10.1111/sapm.12240}.
+\bibitem{CH} R. Cools and A. Haegemans, Another step forward in searching for cubature formulae with a minimal number of knots for the square, \emph{Computing} \textbf{40} (1988), 139--146. \href{https://doi.org/10.1007/BF02247942}{doi:10.1007/BF02247942}.
+\bibitem{DW} M. Diallo and Z. A. Worku, High-order symmetric positive interior quadrature rules on two and three dimensional domains, \href{https://arxiv.org/abs/2601.14488}{arXiv:2601.14488} (2026).
+\bibitem{G} K. Gatermann, The construction of symmetric cubature formulas for the square and the triangle, \emph{Computing} \textbf{40} (1988), 229--240. \href{https://doi.org/10.1007/BF02251251}{doi:10.1007/BF02251251}.
+\bibitem{arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292. \href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+
+\bibitem{MR} F. Mantel and P. Rabinowitz, The application of integer programming to the computation of fully symmetric integration formulas in two and three dimensions, \emph{SIAM J. Numer. Anal.} \textbf{14} (1977), 391--425. \href{https://doi.org/10.1137/0714024}{doi:10.1137/0714024}.
+\bibitem{sympy} A. Meurer et al., SymPy: symbolic computing in Python, \emph{PeerJ Comput. Sci.} \textbf{3} (2017), e103. \href{https://doi.org/10.7717/peerj-cs.103}{doi:10.7717/peerj-cs.103}.
+
+\bibitem{M} H. M. M\"oller, Lower bounds for the number of nodes in cubature formulae, in \emph{Numerische Integration}, Int. Ser. Numer. Math. \textbf{45}, Birkh\"auser, 1979, 221--230. \href{https://doi.org/10.1007/978-3-0348-6288-2_17}{Springer, chapter 17}.
+\bibitem{RR} P. Rabinowitz and N. Richter, Perfectly symmetric two-dimensional integration formulas with minimal numbers of points, \emph{Math. Comp.} \textbf{23} (1969), 765--779. \href{https://doi.org/10.1090/S0025-5718-1969-0258281-4}{doi:10.1090/S0025-5718-1969-0258281-4}.
+\bibitem{S} A. H. Stroud, \emph{Approximate Calculation of Multiple Integrals}, Prentice-Hall, Englewood Cliffs, NJ, 1971.
+\bibitem{WV} F. D. Witherden and P. E. Vincent, On the identification of symmetric quadrature rules for finite element methods, \emph{Comput. Math. Appl.} \textbf{69} (2015), 1232--1241. \href{https://doi.org/10.1016/j.camwa.2015.03.017}{doi:10.1016/j.camwa.2015.03.017}.
+
+\bibitem{VC} P. Verlinden and R. Cools, A cubature formula of degree 19 with 68 nodes for integration over the square, \href{https://www.cs.kuleuven.be/publicaties/rapporten/TW/1994-1969/}{Report TW 149}, KU Leuven, 1991.
+\bibitem{Z} A. Taieb Zaidi, Mineur's method revisited: exact cubature formulas on the square and certified formulas through degree 23, \emph{Preprints.org} (2026), \href{https://www.preprints.org/manuscript/202612.0607}{202612.0607}.
+\bibitem{data} A. Taieb Zaidi, Data and code for Mineur's method revisited, version 1.2.0, \href{https://doi.org/10.5281/zenodo.24595689}{Zenodo 24595689} (2026), \href{https://github.com/abdelhamidzaidi/mineur-cubature-square/tree/94cea41db89db4820a2600da988dca7bcc276ecd}{repository revision 94cea41}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,12 @@
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+Running degree11/verify.py
+Passed degree11/verify.py 39.5 s
+Running degree13/verify.py
+Passed degree13/verify.py 33.4 s
+Running degree15/verify.py
+Passed degree15/verify.py 55.3 s
+Running degree17/verify.py
+Passed degree17/verify.py 330.5 s
+Running degree19/verify.py
+Passed degree19/verify.py 88.6 s
+Verified main

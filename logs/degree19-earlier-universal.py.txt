@@ -1,0 +1,26 @@
+r 2 rank 0 all four multipliers
+r 3 rank 0 all four multipliers
+r 4 rank 2 all four multipliers
+r 5 rank 2 all four multipliers
+r 6 rank 2 all four multipliers
+r 7 rank 2 all four multipliers
+r 8 rank 4 all four multipliers
+r 9 rank 4 all four multipliers
+r 10 rank 4 all four multipliers
+r 11 rank 4 all four multipliers
+r 12 rank 6 all four multipliers
+r 13 rank 6 all four multipliers
+r 14 rank 6 all four multipliers
+15 40
+19 60
+23 84
+27 112
+31 144
+35 180
+39 220
+43 264
+47 312
+51 364
+55 420
+59 480
+63 544

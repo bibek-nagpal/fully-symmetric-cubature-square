@@ -1,0 +1,16 @@
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+Running degree19/earlier/bounds.py
+Passed degree19/earlier/bounds.py 110.5 s
+Running degree19/earlier/exact21.py
+Passed degree19/earlier/exact21.py 377.3 s
+Running degree19/earlier/universal.py
+Passed degree19/earlier/universal.py 0.5 s
+Running degree19/earlier/coverage.py
+Passed degree19/earlier/coverage.py 2.1 s
+Running degree23/fast.py
+Passed degree23/fast.py 11.0 s
+Running degree23/four.py
+Passed degree23/four.py 23.2 s
+Running degree23/pairs23.py
+Passed degree23/pairs23.py 17.1 s
+Verified bounds

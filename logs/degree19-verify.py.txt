@@ -1,0 +1,27 @@
+excluded pair 4 0 0 0 0
+excluded pair 4 0 0 0 1
+excluded pair 4 0 0 1 1
+excluded pair 4 1 0 0 0
+excluded pair 4 0 1 1 1
+four-orbit recurrence 0 x**4 - 15330*x**3/3553 + 107422*x**2/17765 - 451864*x/138567 + 24696/46189
+four-orbit recurrence 1 x**4 - 3950730*x**3/906847 + 29344392*x**2/4534235 - 132309688*x/35367033 + 7809424/11789011
+five diagonals x**5 - 8884071774666739830*x**4/1957479165214143727 + 5415014139341063544*x**3/752876602005439895 - 27468282231120720976*x**2/5872437495642431181 + 2161206139239077168*x/1957479165214143727 - 107087022524210400/1957479165214143727
+68 nodes, all 30 moments verified
+19 72 [0, 2, 4, 6] 30 certified
+Remaining below 68 [(64, 3, 3, 5, 0), (65, 1, 3, 6, 1), (65, 2, 2, 6, 1), (65, 3, 1, 6, 1), (65, 3, 3, 5, 1)]
+0 0 9 36
+0 1 42 99
+0 2 78 75
+0 3 101 48
+0 4 115 33
+0 5 115 0
+0 27 45 27
+3351 excluded by local Hankel identity
+F 15 True
+squarefree True
+1 108 51 51
+F 15 True
+squarefree True
+1361, 3161 and 2261 excluded
+3350 excluded over Q
+All five new exclusions passed

@@ -1,0 +1,21 @@
+17 57 [1, 2, 4, 4] 25 certified
+19 72 [0, 2, 4, 6] 30 certified
+21 85 [1, 2, 5, 7] 36 certified
+23 101 [1, 2, 5, 9] 42 certified
+excluded pair 4 0 0 0 0
+excluded pair 4 0 0 0 1
+excluded pair 4 0 0 1 1
+excluded pair 4 1 0 0 0
+excluded pair 4 0 1 1 1
+excluded pair 5 0 0 0 0
+excluded pair 5 0 0 0 1
+excluded pair 5 0 0 1 1
+excluded pair 5 1 0 0 0
+excluded pair 5 0 1 1 1
+four-orbit recurrence 0 x**4 - 15330*x**3/3553 + 107422*x**2/17765 - 451864*x/138567 + 24696/46189
+four-orbit recurrence 1 x**4 - 3950730*x**3/906847 + 29344392*x**2/4534235 - 132309688*x/35367033 + 7809424/11789011
+five diagonals x**5 - 8884071774666739830*x**4/1957479165214143727 + 5415014139341063544*x**3/752876602005439895 - 27468282231120720976*x**2/5872437495642431181 + 2161206139239077168*x/1957479165214143727 - 107087022524210400/1957479165214143727
+68 nodes, all 30 moments verified
+excluded 3461
+excluded 4361
+degree 21 tight center test passed

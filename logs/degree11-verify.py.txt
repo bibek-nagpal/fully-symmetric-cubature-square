@@ -1,0 +1,39 @@
+0103 excluded by special residual gcd
+upper 0 using 14 relations
+upper 9 using 31 relations
+pure 0 1
+pure 0 u + 33/74
+0013 excluded by special residual gcd
+upper 0 using 14 relations
+upper 7 using 29 relations
+pure 1 1
+pure 1 u - 1/2
+start 0122
+coords
+moments
+units
+0122 verified solutions 28 distinct slopes at least 7
+Jacobian invertible at every parameter root
+0122 real parameters 28 real nodes / positive / PI [16, 16, 12]
+start 0212
+coords
+moments
+units
+0212 verified solutions 36 distinct slopes at least 9
+Jacobian invertible at every parameter root
+0212 real parameters 4 real nodes / positive / PI [0, 0, 0]
+start 0032
+coords
+moments
+units
+0032 verified solutions 12 distinct slopes at least 1
+Jacobian invertible at every parameter root
+0032 real parameters 12 real nodes / positive / PI [0, 0, 0]
+start 0302
+coords
+moments
+units
+0302 verified solutions 12 distinct slopes at least 1
+Jacobian invertible at every parameter root
+0302 real parameters 12 real nodes / positive / PI [12, 0, 0]
+All degree-11 checks passed.
