@@ -16,4 +16,4 @@ Abdelhamid Taieb Zaidi, Mineur's Method Revisited, [paper](https://www.preprints
 | degree19/earlier/data/certificate_degree21.json | certificates/certificate_degree21.json | 00169fb2ab0f1ca666941729cf883c7f6f7e9aee |
 | degree19/earlier/data/certificate_degree23.json | certificates/certificate_degree23.json | b3098f7a472f46c95d204fecd5642604da8a1f03 |
 
-The verification programs use [SymPy](https://doi.org/10.7717/peerj-cs.103), [python-flint](https://python-flint.readthedocs.io/), [FLINT](https://flintlib.org/) and [Arb](https://arxiv.org/abs/1611.02831). The two decimal expansions in CSV format come from the algebraic constructions in sections 5 and 7. OpenAI Codex and Claude Code assisted with the mathematical reductions, writing and running verification code, the literature search and drafting the manuscript.
+The verification programs use [SymPy](https://doi.org/10.7717/peerj-cs.103), [python-flint](https://python-flint.readthedocs.io/), [FLINT](https://flintlib.org/) and [Arb](https://arxiv.org/abs/1611.02831). The two decimal expansions in CSV format come from the algebraic constructions in sections 5 and 7.

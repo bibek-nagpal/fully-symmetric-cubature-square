@@ -45,7 +45,7 @@ verify.py enumerates these bounds explicitly. In particular there are no unexami
 
 With six total orbits $R$ vanishes at every orbit. It is nonzero at the center $O$, and the three restrictions to either special type have gcd 1. With seven orbits the only possibility has both a center and a special point $P_m(a)$. Their two columns of residual values must be proportional. The three entries of $R(O)\times R(P_m(a))$ have gcd $a$ in both cases, excluding every nonzero $a$. This also proves the independence used below.
 
-**Historical discrepancy.** The discussion of Table 14 in the cited preprint attributes a 44-node formula to configurations 0105 or 0015. The six-orbit test above rules out both for the stated measure and full symmetry. The [1988 Cools–Haegemans table](https://www.academia.edu/15399709/Another_step_forward_in_searching_for_cubature_formulae_with_a_minimal_number_of_knots_for_the_square) uses rotational orbit counts. The original Stroud coordinates have not been verified here. The 44-node construction in Section 5 is independent of that attribution.
+In particular no rule has type 0105 or 0015.
 
 ## 3. Four general orbits
 
